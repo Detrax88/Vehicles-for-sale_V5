@@ -8,6 +8,27 @@ import { getCarVisual } from "../services/carVisuals";
 // import HeadlightTuner from "../components/HeadlightTuner";
 import "../css/Favorites.css";
 
+const API = "http://localhost:8000"; // a Django szerver címe
+
+// A backendből jövő kép teljes URL-je
+const imgUrl = (p) => {
+  if (!p) return "/placeholder.png";
+  if (p.startsWith("http")) return p;
+  return `${API}${p.startsWith("/") ? "" : "/media/"}${p}`;
+};
+
+// Először a frontend képe (getCarVisual -> /images/cars/*.webp), ha nincs, akkor a backendé (images)
+const getImgSrc = (vehicle, visual) => visual?.src || imgUrl(vehicle.images);
+
+// Ha a frontend képe nem tölt be (hiányzó fájl), átvált a backend képére
+const handleImgError = (e, vehicle) => {
+  const backendUrl = imgUrl(vehicle.images);
+  e.currentTarget.onerror = null; // végtelen ciklus ellen
+  if (e.currentTarget.src !== backendUrl) {
+    e.currentTarget.src = backendUrl;
+  }
+};
+
 function Favorites() {
   const { favorites, clearFavorites } = useVehicleContext();
   const { t } = useLanguage();
@@ -56,6 +77,7 @@ function Favorites() {
           const isActive = activeVehicle?.id === vehicle.id;
 
           return (
+            console.log(vehicle.images),
             <button
               key={vehicle.id}
               type="button"
@@ -64,7 +86,8 @@ function Favorites() {
               onDoubleClick={() => setSelectedId(vehicle.id)}
             >
               <img
-                src={visual.src}
+                src={getImgSrc(vehicle, visual)}
+                onError={(e) => handleImgError(e, vehicle)}
                 alt={`${vehicle.gyarto} ${vehicle.model}`}
                 className="fav-thumb"
                 loading="lazy"
@@ -93,7 +116,8 @@ function Favorites() {
             <div className="headlight-beam" aria-hidden="true" />
 
             <img
-              src={activeVisual.src}
+              src={getImgSrc(activeVehicle, activeVisual)}
+              onError={(e) => handleImgError(e, activeVehicle)}
               alt={`${activeVehicle.gyarto} ${activeVehicle.model}`}
               className="podium-car-img"
             />

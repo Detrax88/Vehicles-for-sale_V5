@@ -213,7 +213,6 @@ function UploadCar() {
                             <option value="">Válassz váltót</option>
                             <option value="MANUAL">Manuális</option>
                             <option value="AUTOMATIC">Automata</option>
-                            <option value="SEMI_AUTOMATIC">Félautomata</option>
                         </select>
                         {hiba("transmission")}
                     </div>
