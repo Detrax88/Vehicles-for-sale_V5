@@ -1,0 +1,46 @@
+.about-page {
+  position: relative;
+  min-height: calc(100vh - 70px);
+  width: 100%;
+  padding: 2rem;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Teljes képernyős háttérkép, amely túllóg a .main-content paddingján */
+.about-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: url("/images/about-bg-day.webp");
+  background-size: cover;
+  background-position: center 65%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  transition: background-image 0.25s ease;
+}
+
+[data-theme="dark"] .about-page::before {
+  background-image: url("/images/about-bg-night.webp");
+}
+
+/* A füstüveg szövegbox a háttérréteg fölött marad */
+.about-container {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  width: 100%;
+  padding: 2rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] .about-container {
+  background: rgba(15, 23, 42, 0.72);
+  color: #f1f5f9;
+}

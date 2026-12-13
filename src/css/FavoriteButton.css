@@ -1,0 +1,79 @@
+.favorite-button {
+  position: relative;
+  top: 0px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  margin: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  line-height: 1;
+  border-radius: 50%;
+}
+
+.favorite-button:focus-visible {
+  outline: 2px solid #ff3b5c;
+  outline-offset: 2px;
+}
+
+/* Megnövelt, egységes SVG szívforma */
+.favorite-heart {
+  width: 26px;
+  height: 26px;
+  overflow: visible;
+  fill: transparent;
+  stroke: #1e293b; /* Nappali mód: határozott sötét kontúr */
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: fill 0.22s ease, stroke 0.22s ease, filter 0.22s ease, transform 0.2s ease;
+}
+
+/* Éjszakai mód: piros kontúr enyhe fénnyel */
+[data-theme="dark"] .favorite-heart {
+  stroke: #ff3b5c;
+  filter: drop-shadow(0 0 3px rgba(255, 59, 92, 0.45));
+}
+
+/* Finom lüktető animáció */
+@keyframes heartPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+/* Kurzor ráhúzásakor lüktet és pirosan felvillan */
+.favorite-button:hover .favorite-heart {
+  stroke: #ff2a4b;
+  animation: heartPulse 0.9s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(255, 42, 75, 0.6));
+}
+
+/* Kattintás után (kedvenc): pontosan ugyanaz a forma kitöltve + fénylés */
+.favorite-button.is-favorite .favorite-heart {
+  fill: #ff2a4b;
+  stroke: #ff2a4b;
+  filter:
+    drop-shadow(0 0 6px rgba(255, 42, 75, 0.75))
+    drop-shadow(0 0 12px rgba(255, 42, 75, 0.45));
+}
+
+/* Éjszakai módban aktív állapotban erősebb izzás */
+[data-theme="dark"] .favorite-button.is-favorite .favorite-heart {
+  fill: #ff3355;
+  stroke: #ff6b84;
+  filter:
+    drop-shadow(0 0 7px rgba(255, 51, 85, 0.95))
+    drop-shadow(0 0 16px rgba(255, 42, 75, 0.65));
+}
+
+/* Aktív szívre ráhúzva is megmarad a lüktetés */
+.favorite-button.is-favorite:hover .favorite-heart {
+  animation: heartPulse 0.9s ease-in-out infinite;
+}

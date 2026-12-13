@@ -1,0 +1,146 @@
+/* Közös változók és a Home + VehicleDetails által is használt elemek */
+:root {
+
+    --bg: rgb(139, 139, 248);
+  --text: #1a1a1a;
+  --card: #f4f4f5;
+  --border: #e4e4e7;
+}
+
+
+:root[data-theme="dark"] {
+  --bg: #0f0f12;
+  --text: #0bb156;
+  --card: #1c1c21;
+  --border: #2e2e36;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.2s, color 0.2s;
+}
+
+.card {
+  display: flex;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 1rem;
+  border-radius: 8px;
+
+}
+
+.card-day-night {
+  display: flex;
+  justify-content: right;
+
+
+}
+
+
+
+html.dark {
+  --background-color: #1d1313;
+  --text-color: #253544;
+  --button-bg: #c084fc;
+  --button-text: #ffffff;
+}
+
+
+
+button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.card-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0.5rem 0 0;
+}
+.specs div { min-width: 0; }
+.specs dt { font-size: 0.75rem; color: var(--muted); }
+.specs dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.specs .vin {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.state {
+  background: var(--panel);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 1.5rem;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.state.err {
+  border-color: #b3382c;
+  color: #7d2219;
+}
+
+.card-details {
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  color: var(--text);
+  border: 1px solid var(--border);
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  border: none;
+}
+
+/* Alap térköz minden aloldalnak (Kedvencek, Rólunk, Login, stb.) */
+.main-content {
+  margin: 0;
+  padding: 5rem clamp(1.25rem, 4vw, 3rem) 3rem;
+  width: 100%;
+  max-width: none;
+  border: none;
+  box-sizing: border-box;
+}
+
+/* A főoldalon nincs külső térköz, hogy a háttérkép teljes szélességű maradjon */
+.main-content:has(.home),
+.main-content:has(.favorites),
+.main-content:has(.favorites-empty) {
+  padding: 0;
+}

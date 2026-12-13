@@ -1,0 +1,642 @@
+.home {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.06), rgba(15, 23, 42, 0.14)),
+    url('/images/home-bg-day.webp');
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: #0f172a;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  padding: 4.75rem clamp(1rem, 4vw, 3rem) 4rem;
+  box-sizing: border-box;
+  transition: background-image 0.3s ease-in-out;
+  width: 100%;
+  margin: 0;
+}
+
+[data-theme="dark"] .home {
+  background-image:
+    linear-gradient(rgba(6, 10, 22, 0.28), rgba(6, 10, 22, 0.42)),
+    url('/images/home-bg-night.webp');
+  color: #f1f5f9;
+}
+.home * { box-sizing: border-box; }
+
+.top h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.02em;
+}
+.top p { margin: 0.35rem 0 1.5rem; color: var(--muted); }
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+/* Szűrők */
+.filters {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: 1rem;
+}
+@media (max-width: 860px) {
+  .filters { position: static; }
+}
+.filters label,
+.toolbar label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.filters input,
+.filters select,
+.toolbar select {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  width: 100%;
+}
+.filters input:focus-visible,
+.filters select:focus-visible,
+.toolbar select:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  color: var(--root_alt_txt_color);
+}
+
+/* Gombok */
+.ghost {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--brand);
+  cursor: pointer;
+}
+.ghost:hover { background: #eef4f8; }
+
+.primary {
+  font: inherit;
+  font-weight: 600;
+  margin-top: 0.4rem;
+  padding: 0.55rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+}
+.primary:hover { background: var(--brand-dark); }
+
+/* Rendezés */
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+.toolbar select { width: auto; min-width: 220px; }
+
+/* Kártyák */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items:center ;
+  gap: 0.75rem;
+}
+.card-title { margin: 0; font-size: 1.15rem; line-height: 1.2; }
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.card-img {
+  display: block;
+  width: 100%;
+}
+
+.card-img.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  background: #f3f4f6;
+  color: #9ca3af;
+}
+
+/* =========================================
+   NAPPALI MÓD – Áttetsző, 3D kontúros stílus
+   ========================================= */
+
+/* Cím doboz (csak a szöveg körül, nem takarja a hátteret) */
+.top {
+  display: inline-block;
+  padding: 0.85rem 1.35rem;
+  margin-bottom: 1.5rem;
+  border-radius: 14px;
+  background: rgba(235, 241, 248, 0.42);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 10px 24px -6px rgba(15, 23, 42, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+.top h1 {
+  color: #0f172a;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+.top p {
+  margin: 0.25rem 0 0;
+  color: #1e293b;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.75);
+}
+
+/* Szűrősáv és autókártyák – füstös áttetszőség + 3D kiemelés */
+.filters,
+.card {
+  background: rgba(232, 239, 247, 0.38);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 14px;
+  box-shadow:
+    0 14px 28px -8px rgba(15, 23, 42, 0.32),
+    0 4px 10px -2px rgba(15, 23, 42, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 20px 36px -8px rgba(15, 23, 42, 0.42),
+    0 6px 14px -2px rgba(15, 23, 42, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Szövegek és címkék éles kontúrral */
+.filters label,
+.toolbar label,
+.card-title {
+  color: #0f172a;
+  font-weight: 700;
+  text-shadow:
+    0 1px 3px rgba(255, 255, 255, 0.95),
+    0 0 8px rgba(255, 255, 255, 0.75);
+}
+
+/* 3D-ben kiemelkedő szövegboxok (input / select) */
+.filters input,
+.filters select,
+.toolbar select {
+  background: rgba(248, 250, 252, 0.86);
+  color: #0f172a;
+  border: 1px solid rgba(100, 116, 139, 0.45);
+  border-radius: 8px;
+  box-shadow:
+    0 6px 14px -3px rgba(15, 23, 42, 0.22),
+    0 2px 4px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.filters input:focus,
+.filters select:focus,
+.toolbar select:focus {
+  transform: translateY(-2px);
+  border-color: #2563eb;
+  box-shadow:
+    0 10px 20px -4px rgba(37, 99, 235, 0.28),
+    0 0 0 2px rgba(37, 99, 235, 0.25);
+}
+
+/* "Szűrők törlése" gomb kontúros kiemelése */
+.ghost {
+  background: rgba(241, 245, 249, 0.65);
+  color: #0f172a;
+  font-weight: 600;
+  border: 1px solid rgba(71, 85, 105, 0.45);
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.ghost:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   ÉJSZAKAI MÓD – Sötét füstüveg + jégkék élfény
+   ========================================= */
+
+[data-theme="dark"] .top,
+[data-theme="dark"] .filters,
+[data-theme="dark"] .card {
+  background: rgba(11, 17, 32, 0.44);
+  border: 1px solid rgba(148, 197, 255, 0.28);
+  box-shadow:
+    0 16px 32px -6px rgba(0, 0, 0, 0.68),
+    0 0 12px rgba(56, 189, 248, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+[data-theme="dark"] .card:hover {
+  border-color: rgba(125, 211, 252, 0.55);
+  box-shadow:
+    0 22px 40px -6px rgba(0, 0, 0, 0.8),
+    0 0 18px rgba(56, 189, 248, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+[data-theme="dark"] .top h1,
+[data-theme="dark"] .filters label,
+[data-theme="dark"] .toolbar label,
+[data-theme="dark"] .card-title {
+  color: #f8fafc;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+}
+
+[data-theme="dark"] .top p {
+  color: #cbd5e1;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* Sötét, térben kiemelkedő szövegboxok éjszakai módban */
+[data-theme="dark"] .filters input,
+[data-theme="dark"] .filters select,
+[data-theme="dark"] .toolbar select {
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 197, 255, 0.35);
+  box-shadow:
+    0 8px 18px -4px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="dark"] .filters input::placeholder {
+  color: #94a3b8;
+}
+
+/* Windows böngészőkben a legördülő lista is sötét maradjon */
+[data-theme="dark"] .filters select option,
+[data-theme="dark"] .toolbar select option {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .ghost {
+  background: rgba(30, 41, 59, 0.65);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 197, 255, 0.35);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+[data-theme="dark"] .ghost:hover {
+  background: rgba(56, 189, 248, 0.22);
+  color: #ffffff;
+}
+
+/* =========================================
+   KÁRTYABELSŐ & ADATKOCKÁK – 3D füstüveg
+   ========================================= */
+
+/* Felső cím (Home.jsx-ben <h2> elem van) */
+.top h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="dark"] .top h2 {
+  color: #f8fafc;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+}
+
+/* Autókép gomb kerete a kártya tetején */
+.card > .primary {
+  padding: 0;
+  margin-top: 0;
+  background: transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card > .primary:hover {
+  background: transparent;
+  transform: scale(1.015);
+  box-shadow: 0 12px 24px -4px rgba(15, 23, 42, 0.45);
+}
+
+/* Ár kiemelése (3D kontúros jelvény) */
+.price {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.2;
+  font-weight: 800;
+  font-size: 1rem;
+  white-space: nowrap;
+  padding: 0.22rem 0.6rem;
+  border-radius: 8px;
+  color: #0f172a;
+  background: rgba(241, 246, 252, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 4px 10px -2px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Alcím (pl. Skyactiv-G Exclusive-Line · 1.5) */
+.card-sub {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1e293b;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85);
+}
+
+/* A 6 adatkocka – NAPPALI MÓD (áttetsző, térben kiemelt) */
+.specs > div:not(.card-details) {
+  background: rgba(240, 245, 252, 0.56);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  box-shadow:
+    0 6px 14px -4px rgba(15, 23, 42, 0.24),
+    0 2px 4px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.specs > div:not(.card-details):hover {
+  transform: translateY(-2px);
+  background: rgba(248, 250, 252, 0.74);
+  box-shadow:
+    0 10px 18px -4px rgba(15, 23, 42, 0.3),
+    inset 0 1px 0 #ffffff;
+}
+
+.specs dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #334155;
+  margin-bottom: 0.15rem;
+}
+
+.specs dd {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* "Részletek" link doboz a kártya alján */
+.specs > .card-details {
+  grid-column: 1 / -1;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin-top: 0.25rem;
+}
+
+.card-details a {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0.5rem 0.8rem;
+  border-radius: 9px;
+  color: #0f172a;
+  background: rgba(240, 245, 252, 0.66);
+  border: 1px solid rgba(100, 116, 139, 0.4);
+  box-shadow:
+    0 5px 12px -3px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card-details a:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 16px -3px rgba(15, 23, 42, 0.28);
+}
+
+/* Töltés / hiba / nincs találat üzenetek */
+.state {
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background: rgba(240, 245, 252, 0.65);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  color: #0f172a;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   ÉJSZAKAI MÓD – Sötét füstüveg + jégkék élfény
+   ========================================= */
+
+[data-theme="dark"] .price {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.2;
+  color: #38bdf8;
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.55),
+    0 0 10px rgba(56, 189, 248, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+[data-theme="dark"] .card-sub {
+  color: #cbd5e1;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* A 6 adatkocka – ÉJSZAKAI MÓD */
+[data-theme="dark"] .specs > div:not(.card-details) {
+  background: rgba(15, 23, 42, 0.54);
+  border: 1px solid rgba(148, 197, 255, 0.26);
+  box-shadow:
+    0 8px 16px -4px rgba(0, 0, 0, 0.68),
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="dark"] .specs > div:not(.card-details):hover {
+  background: rgba(23, 35, 62, 0.72);
+  border-color: rgba(125, 211, 252, 0.5);
+  box-shadow:
+    0 12px 22px -4px rgba(0, 0, 0, 0.78),
+    0 0 12px rgba(56, 189, 248, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+[data-theme="dark"] .specs dt {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .specs dd {
+  color: #f8fafc;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+[data-theme="dark"] .card-details a {
+  color: #e0f2fe;
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(148, 197, 255, 0.35);
+  box-shadow:
+    0 6px 14px -3px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="dark"] .card-details a:hover {
+  background: rgba(56, 189, 248, 0.24);
+  border-color: rgba(125, 211, 252, 0.65);
+  color: #ffffff;
+  box-shadow:
+    0 8px 18px -3px rgba(0, 0, 0, 0.7),
+    0 0 14px rgba(56, 189, 248, 0.25);
+}
+
+[data-theme="dark"] .state {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 197, 255, 0.28);
+  color: #f1f5f9;
+}
+
+/* Márkanév, szív és ár pontos egy szintbe hozása */
+.home .card .card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+
+.home .card .card-top h3.card-title {
+  margin: 0;
+  padding: 0;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+}
+
+.home .card .card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.home .card .card-actions .price {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  line-height: 1.1;
+}
+
+
+/* =========================================================
+   FŐOLDALI KÁRTYÁK – ÁTLÁTSZÓ .WEBP AUTÓILLUSZTRÁCIÓK
+   ========================================================= */
+.card .card-img-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.75rem 0.75rem 0.5rem;
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 82%,
+    rgba(15, 23, 42, 0.14) 0%,
+    rgba(255, 255, 255, 0.22) 55%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+}
+
+.card .card-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 10px 10px rgba(15, 23, 42, 0.28));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.card:hover .card-img {
+  transform: scale(1.04);
+}
+
+[data-theme="dark"] .card .card-img-btn {
+  background: radial-gradient(
+    ellipse at 50% 82%,
+    rgba(56, 189, 248, 0.16) 0%,
+    rgba(15, 23, 42, 0.45) 60%,
+    rgba(15, 23, 42, 0.2) 100%
+  );
+}
+
+[data-theme="dark"] .card .card-img {
+  filter: brightness(0.92) contrast(1.05)
+    drop-shadow(0 12px 14px rgba(0, 0, 0, 0.65));
+}

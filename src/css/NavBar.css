@@ -1,0 +1,179 @@
+.navBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem clamp(1rem, 3vw, 2rem);
+  min-height: 50px;
+  box-sizing: border-box;
+
+  /* Nappali mód: vékony, áttetsző üvegsáv */
+  background: rgba(235, 241, 248, 0.52);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+[data-theme="dark"] .navBar {
+  background: rgba(10, 15, 28, 0.55);
+  border-bottom: 1px solid rgba(148, 197, 255, 0.22);
+  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.5);
+  color: #f1f5f9;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  font-size: 0.86rem;
+}
+
+.navbar-brand {
+  font-weight: 800;
+  font-size: 1rem;
+  margin-right: 0.4rem;
+}
+
+.navbar-user {
+  white-space: nowrap;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 2.5vw, 2.5rem); /* szellősebb, kijelzőhöz alkalmazkodó távolság */
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+/* ===== Menüpontok ===== */
+
+.nav-link {
+  position: relative;
+  padding: 0.35rem 0.85rem;
+  border-radius: 8px;
+  color: #1e293b;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap; /* az "Upload Car" egy sorban marad */
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.8rem;
+  right: 0.8rem;
+  bottom: 0.12rem;
+  height: 2px;
+  border-radius: 2px;
+  background: #2563eb;
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+[data-theme="dark"] .nav-link {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .nav-link:hover,
+[data-theme="dark"] .nav-link.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .nav-link::after {
+  background: #38bdf8;
+}
+
+/* ===== Egységes, kompakt gombok (Login, Register, Logout, Téma, Nyelv) ===== */
+
+.navBar button,
+.navBar .nav-btn {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.32rem 0.72rem;
+  margin: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.72);
+  color: #0f172a;
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  box-shadow:
+    0 3px 8px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.navBar button:hover,
+.navBar .nav-btn:hover {
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(15, 23, 42, 0.18);
+}
+
+[data-theme="dark"] .navBar button,
+[data-theme="dark"] .navBar .nav-btn {
+  background: rgba(30, 41, 59, 0.75);
+  color: #f1f5f9;
+  border: 1px solid rgba(148, 197, 255, 0.32);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="dark"] .navBar button:hover,
+[data-theme="dark"] .navBar .nav-btn:hover {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(125, 211, 252, 0.55);
+  color: #ffffff;
+}
+
+/* ===== Reszponzív (kisebb kijelzőkön több sorba törik) ===== */
+
+@media (max-width: 820px) {
+  .navBar {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+  }
+
+  .navbar-left,
+  .navbar-links,
+  .navbar-right {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .navbar-links {
+    gap: 0.5rem;
+  }
+}
