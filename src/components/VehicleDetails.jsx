@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { fetchCar, deleteCar } from "../services/api";
 import { HAJTAS, VALTO, ft, datum } from "../services/utils";
 import { useLanguage } from "../contexts/LanguageContext.jsx";
+import { useAuth } from "../contexts/AuthContext";
 import { useVehicleContext } from "../contexts/VehicleContext";
 import "../index.css";
 import "../css/VehicleDetails.css";
@@ -21,17 +23,25 @@ export function VehicleDetails({ id, onClose, onDeleted }) {
   const [err, setErr] = useState("");
   const [deleting, setDeleting] = useState(false);
   const { t } = useLanguage();
+  const { isLoggedIn } = useAuth();
   const { removeFromFavorites } = useVehicleContext();
 
   useEffect(() => {
-    const ctrl = new AbortController();
     setCar(null);
     setErr("");
+
+    // Vendégként nem kérjük le az adatot (401 lenne rá)
+    if (!isLoggedIn) return;
+
+    const ctrl = new AbortController();
     fetchCar(id, ctrl.signal)
       .then(setCar)
-      .catch((e) => e.name !== "AbortError" && setErr(e.message));
+      .catch((e) => {
+        if (e.name === "AbortError") return;
+        setErr(e.status === 401 ? "401" : e.message);
+      });
     return () => ctrl.abort();
-  }, [id]);
+  }, [id, isLoggedIn]);
 
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
@@ -40,7 +50,7 @@ export function VehicleDetails({ id, onClose, onDeleted }) {
   }, [onClose]);
 
   const handleDelete = async () => {
-    if (!window.confirm(t.confirmDelete ?? "Biztosan törlöd ezt az autót?")) return;
+    if (!window.confirm(t.confirmDeleteCar ?? "Biztosan törlöd ezt az autót?")) return;
 
     setDeleting(true);
     try {
@@ -53,6 +63,8 @@ export function VehicleDetails({ id, onClose, onDeleted }) {
       setDeleting(false);
     }
   };
+
+  const needsLogin = !isLoggedIn || err === "401";
 
   return (
     <div className="overlay" onClick={onClose}>
@@ -72,14 +84,24 @@ export function VehicleDetails({ id, onClose, onDeleted }) {
           ×
         </button>
 
-        {err && (
+        {needsLogin && (
+          <p className="state">
+            {t.loginToViewPrefix}
+            <Link to="/login" onClick={onClose}>
+              {t.loginToViewLink}
+            </Link>
+            {t.loginToViewSuffix}
+          </p>
+        )}
+
+        {!needsLogin && err && (
           <p className="state err" role="alert">
             {t.loadError}: {err}
           </p>
         )}
-        {!car && !err && <p className="state">{t.loading}</p>}
+        {!needsLogin && !car && !err && <p className="state">{t.loading}</p>}
 
-        {car && (
+        {!needsLogin && car && (
           <>
             <Plate value={car.template_plate} label={t.licensePlate} />
             <h2>
@@ -118,7 +140,7 @@ export function VehicleDetails({ id, onClose, onDeleted }) {
                 <dd>{datum(car.registration_date)}</dd>
               </div>
               <div>
-                <dt>{t.mileage ?? "Futásteljesítmény"}</dt>
+                <dt>{t.mileage}</dt>
                 <dd>
                   {car.mileages_km != null ? `${ft(car.mileages_km)} km` : "–"}
                 </dd>
@@ -143,7 +165,7 @@ export function VehicleDetails({ id, onClose, onDeleted }) {
                 onClick={handleDelete}
                 disabled={deleting}
               >
-                {deleting ? "…" : t.delete ?? "Törlés"}
+                {deleting ? t.deleting : t.delete}
               </button>
             )}
           </>

@@ -123,7 +123,7 @@ export default function Home() {
   const set = (patch) => setF((p) => ({ ...p, ...patch }));
 
   const handleDelete = async (car) => {
-    if (!window.confirm(t.confirmDelete ?? "Biztosan törlöd ezt az autót?")) return;
+    if (!window.confirm(t.confirmDeleteCar ?? "Biztosan törlöd ezt az autót?")) return;
     try {
       await deleteCar(car.id);
       removeFromFavorites(car.id);
@@ -149,15 +149,16 @@ export default function Home() {
     return () => ctrl.abort();
   }, [isLoggedIn]);
 
-  // A szűrők opciói magukból az autókból jönnek
+  // A gyártó és modell opciói az autókból jönnek
   const gyartok = useMemo(() => [...new Set(cars.map((c) => c.gyarto))].sort(), [cars]);
   const modellek = useMemo(
     () =>
       [...new Set(cars.filter((c) => !f.gyarto || c.gyarto === f.gyarto).map((c) => c.model))].sort(),
     [cars, f.gyarto]
   );
-  const valtok = useMemo(() => [...new Set(cars.map((c) => c.gearbox))].sort(), [cars]);
-  const hajtasok = useMemo(() => [...new Set(cars.map((c) => c.drive_method))].sort(), [cars]);
+  // A váltó és hajtás opciói a térképekből jönnek, így minden típus mindig látszik
+  const valtok = useMemo(() => Object.keys(t.gearboxMap ?? VALTO), [t]);
+  const hajtasok = useMemo(() => Object.keys(t.driveMap ?? HAJTAS), [t]);
 
   const shown = useMemo(() => {
     const q = f.q.trim().toLowerCase();
