@@ -49,7 +49,7 @@ function NavBar({ theme, toggleTheme }) {
           {t.navAbout}
           </NavLink>
         <NavLink to="/UploadCar" className="nav-link">
-          {t.navUploadCar || "Upload Car"} //benne hagyva, akkor is pontosan ugyanúgy működik, és hibamentes marad, ha egyszer valamiért mégis hiányozna a kulcs.
+          {t.navUploadCar} 
         </NavLink>
       </div>
 
